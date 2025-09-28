@@ -1,1 +1,7 @@
-Welcome to fyler.nvim wiki!(Still in progress)
+# Fyler Wiki
+
+Welcome to the Fyler file explorer plugin documentation for Neovim.
+
+## Detailed pages
+
+- **[Configuration](Configuration)** - Complete configuration reference and setup guide
