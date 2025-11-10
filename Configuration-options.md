@@ -4,32 +4,158 @@ A comprehensive guide to configuring the Fyler file explorer plugin for Neovim.
 
 ## Table of Contents
 
-- [Basic Options](#basic-options)
-  - [close_on_select](#close_on_select)
-  - [confirm_simple](#confirm_simple)
-  - [default_explorer](#default_explorer)
-  - [track_current_buffer](#track_current_buffer)
-- [Git Integration](#git-integration)
-  - [git_status](#git_status)
-  - [Git Status Symbols](#git-status-symbols)
+- [Configuration Structure](#configuration-structure)
 - [Hooks](#hooks)
   - [on_delete](#on_delete)
   - [on_rename](#on_rename)
   - [on_highlight](#on_highlight)
-- [Icons](#icons)
+- [Integrations](#integrations)
   - [icon](#icon)
-  - [icon_provider](#icon_provider)
+- [Views](#views)
+  - [Finder View](#finder-view)
+- [Basic Options](#basic-options)
+  - [close_on_select](#close_on_select)
+  - [confirm_simple](#confirm_simple)
+  - [default_explorer](#default_explorer)
+  - [delete_to_trash](#delete_to_trash)
+  - [follow_current_file](#follow_current_file)
+- [Git Integration](#git-integration)
+  - [git_status](#git_status)
+  - [Git Status Symbols](#git-status-symbols)
+- [Icons](#icons)
+  - [Directory Icons](#directory-icons)
 - [Indentation](#indentation)
   - [indentscope](#indentscope)
 - [Key Mappings](#key-mappings)
   - [mappings](#mappings)
-- [Popups](#popups)
+- [File System Watcher](#file-system-watcher)
+  - [watcher](#watcher)
 - [Window Configuration](#window-configuration)
   - [win](#win)
   - [Window Border](#window-border)
   - [Window Kind](#window-kind)
-  - [Window Kind Presets](#window-kind-presets)
+  - [Window Kinds Presets](#window-kinds-presets)
   - [Buffer and Window Options](#buffer-and-window-options)
+
+---
+
+## Configuration Structure
+
+Fyler now uses a structured configuration format organized into three main sections:
+
+```lua
+require("fyler").setup({
+  hooks = { ... },
+  integrations = { ... },
+  views = {
+    finder = { ... }
+  }
+})
+```
+
+---
+
+## Hooks
+
+Fyler provides several hook functions that allow you to execute custom code during specific events.
+
+### on_delete
+
+**Type:** `function` or `nil`  
+**Default:** `nil`
+
+Function called when a file or directory is deleted.
+
+**Parameters:**
+
+- `path` (string): Path of the deleted file/directory
+
+```lua
+hooks = {
+  on_delete = function(path)
+    print("Deleted: " .. path)
+  end
+}
+```
+
+### on_rename
+
+**Type:** `function` or `nil`  
+**Default:** `nil`
+
+Function called when a file or directory is renamed or moved.
+
+**Parameters:**
+
+- `src_path` (string): Original path
+- `dst_path` (string): New path
+
+```lua
+hooks = {
+  on_rename = function(src_path, dst_path)
+    print("Renamed: " .. src_path .. " -> " .. dst_path)
+  end
+}
+```
+
+### on_highlight
+
+**Type:** `function` or `nil`  
+**Default:** `nil`
+
+Function called to customize syntax highlighting.
+
+**Parameters:**
+
+- `hl_groups` (table): Available highlight groups
+- `palette` (table): Color palette
+
+```lua
+hooks = {
+  on_highlight = function(hl_groups, palette)
+    -- Custom highlight configuration
+  end
+}
+```
+
+---
+
+## Integrations
+
+### icon
+
+**Type:** `string`  
+**Default:** `"mini_icons"`
+
+Specifies which icon provider to use for file and directory icons.
+
+**Options:**
+
+- `"none"`: No icons
+- `"mini_icons"`: Use mini.icons plugin
+- `"nvim_web_devicons"`: Use nvim-web-devicons plugin
+
+```lua
+integrations = {
+  icon = "mini_icons"
+}
+```
+
+---
+
+## Views
+
+### Finder View
+
+All file explorer settings are now organized under `views.finder`:
+
+```lua
+views = {
+  finder = {
+    -- All finder-specific configuration
+  }
+}
+```
 
 ---
 
@@ -46,7 +172,11 @@ Controls whether the file explorer window should automatically close when a file
 - `false`: Explorer remains open after file selection
 
 ```lua
-close_on_select = true
+views = {
+  finder = {
+    close_on_select = true
+  }
+}
 ```
 
 ### confirm_simple
@@ -60,7 +190,11 @@ Determines whether simple file operations require confirmation prompts.
 - `false`: Auto-confirm simple file operations without prompts
 
 ```lua
-confirm_simple = false
+views = {
+  finder = {
+    confirm_simple = false
+  }
+}
 ```
 
 ### default_explorer
@@ -74,21 +208,47 @@ Sets whether Fyler should replace Neovim's default netrw file explorer.
 - `false`: Keep netrw as default, use Fyler manually
 
 ```lua
-default_explorer = false
+views = {
+  finder = {
+    default_explorer = false
+  }
+}
 ```
 
-### track_current_buffer
+### delete_to_trash
+
+**Type:** `boolean`  
+**Default:** `false`
+
+Controls whether deleted files and directories should be moved to the system trash instead of being permanently deleted.
+
+- `true`: Move deleted items to system trash
+- `false`: Permanently delete items
+
+```lua
+views = {
+  finder = {
+    delete_to_trash = false
+  }
+}
+```
+
+### follow_current_file
 
 **Type:** `boolean`  
 **Default:** `true`
 
 Controls whether Fyler should track and highlight the currently active buffer in the explorer.
 
-- `true`: Highlight current buffer in explorer
-- `false`: No current buffer tracking
+- `true`: Highlight current file in explorer
+- `false`: No current file tracking
 
 ```lua
-track_current_buffer = true
+views = {
+  finder = {
+    follow_current_file = true
+  }
+}
 ```
 
 ---
@@ -102,9 +262,13 @@ track_current_buffer = true
 Configuration for Git integration features in the file explorer.
 
 ```lua
-git_status = {
-  enabled = true,
-  symbols = { ... }
+views = {
+  finder = {
+    git_status = {
+      enabled = true,
+      symbols = { ... }
+    }
+  }
 }
 ```
 
@@ -117,7 +281,7 @@ git_status = {
 
 **Type:** `table`
 
-Customizable symbols for different Git file statuses:
+Customizable symbols for different Git file statuses. The default symbols use ASCII characters.
 
 | Status      | Default Symbol | Description                     |
 | ----------- | -------------- | ------------------------------- |
@@ -143,114 +307,57 @@ symbols = {
 }
 ```
 
----
-
-## Hooks
-
-Fyler provides several hook functions that allow you to execute custom code during specific events.
-
-### on_delete
-
-**Type:** `function` or `nil`  
-**Default:** `nil`
-
-Function called when a file or directory is deleted.
-
-**Parameters:**
-
-- `path` (string): Path of the deleted file/directory
+You can customize these to use Nerd Font icons if preferred:
 
 ```lua
-on_delete = function(path)
-  print("Deleted: " .. path)
-end
-```
-
-### on_rename
-
-**Type:** `function` or `nil`  
-**Default:** `nil`
-
-Function called when a file or directory is renamed or moved.
-
-**Parameters:**
-
-- `src_path` (string): Original path
-- `dst_path` (string): New path
-
-```lua
-on_rename = function(src_path, dst_path)
-  print("Renamed: " .. src_path .. " -> " .. dst_path)
-end
-```
-
-### on_highlight
-
-**Type:** `function` or `nil`  
-**Default:** `nil`
-
-Function called to customize syntax highlighting.
-
-**Parameters:**
-
-- `hl_groups` (table): Available highlight groups
-- `palette` (table): Color palette
-
-```lua
-on_highlight = function(hl_groups, palette)
-  -- Custom highlight configuration
-end
+symbols = {
+  Untracked = "",
+  Added = "",
+  Modified = "",
+  Deleted = "󰍶",
+  Renamed = "󰑕",
+  Copied = "",
+  Conflict = "",
+  Ignored = "",
+}
 ```
 
 ---
 
 ## Icons
 
-### icon
+### Directory Icons
 
 **Type:** `table`
 
 Configuration for directory icons in the file explorer.
 
 ```lua
-icon = {
-  directory_collapsed = nil,
-  directory_empty = nil,
-  directory_expanded = nil,
+views = {
+  finder = {
+    icon = {
+      directory_collapsed = nil,
+      directory_empty = nil,
+      directory_expanded = nil,
+    }
+  }
 }
 ```
 
 **directory_collapsed** (`string` or `nil`)
 
 - Custom icon for collapsed directories
-- `nil` uses default icon
+- `nil` uses default icon from the configured icon provider
 
 **directory_empty** (`string` or `nil`)
 
 - Custom icon for empty directories
-- `nil` uses default icon
+- `nil` uses default icon from the configured icon provider
 
 **directory_expanded** (`string` or `nil`)
 
 - Custom icon for expanded directories
-- `nil` uses default icon
-
-### icon_provider
-
-**Type:** `string`  
-**Default:** `"mini_icons"`
-
-Specifies which icon provider to use for file and directory icons.
-
-**Options:**
-
-- `"none"`: No icons
-- `"mini_icons"`: Use mini.icons plugin
-- `"nvim_web_devicons"`: Use nvim-web-devicons plugin
-
-```lua
-icon_provider = "mini_icons"
-```
+- `nil` uses default icon from the configured icon provider
 
 ---
 
@@ -263,10 +370,14 @@ icon_provider = "mini_icons"
 Configuration for indentation guides in the file tree.
 
 ```lua
-indentscope = {
-  enabled = true,
-  group = "FylerIndentMarker",
-  marker = "│",
+views = {
+  finder = {
+    indentscope = {
+      enabled = true,
+      group = "FylerIndentMarker",
+      marker = "│",
+    }
+  }
 }
 ```
 
@@ -307,48 +418,50 @@ Customizable key mappings for file explorer actions.
 | `<BS>`  | `CollapseNode` | Collapse current directory      |
 
 ```lua
-mappings = {
-  ["q"] = "CloseView",
-  ["<CR>"] = "Select",
-  ["<C-t>"] = "SelectTab",
-  ["|"] = "SelectVSplit",
-  ["-"] = "SelectSplit",
-  ["^"] = "GotoParent",
-  ["="] = "GotoCwd",
-  ["."] = "GotoNode",
-  ["#"] = "CollapseAll",
-  ["<BS>"] = "CollapseNode",
+views = {
+  finder = {
+    mappings = {
+      ["q"] = "CloseView",
+      ["<CR>"] = "Select",
+      ["<C-t>"] = "SelectTab",
+      ["|"] = "SelectVSplit",
+      ["-"] = "SelectSplit",
+      ["^"] = "GotoParent",
+      ["="] = "GotoCwd",
+      ["."] = "GotoNode",
+      ["#"] = "CollapseAll",
+      ["<BS>"] = "CollapseNode",
+    }
+  }
 }
 ```
 
 ---
 
-## Popups
+## File System Watcher
+
+### watcher
 
 **Type:** `table`
 
-Configuration for popup windows used by Fyler.
+Configuration for file system watching, which monitors changes to files and directories.
 
 ```lua
-popups = {
-  permission = {
-    -- Popup configuration options
+views = {
+  finder = {
+    watcher = {
+      enabled = false,
+    }
   }
 }
 ```
 
-**permission** (`table`)
-Configuration for permission/confirmation popups.
+**enabled** (`boolean`, default: `false`)
 
-**Available popup options:**
+- `true`: Enable file system watching (includes automatic Git status updates)
+- `false`: Disable file system watching
 
-- `border`: Border style for the popup
-- `height`: Popup height
-- `width`: Popup width
-- `left`: Left margin
-- `right`: Right margin
-- `top`: Top margin
-- `bottom`: Bottom margin
+> **Note:** When enabled, the watcher will automatically update the explorer view when files are created, modified, or deleted, and will also refresh Git status indicators.
 
 ---
 
@@ -361,18 +474,22 @@ Configuration for permission/confirmation popups.
 Main window configuration options for the file explorer.
 
 ```lua
-win = {
-  border = "single",
-  kind = "replace",
-  kind_presets = {},
-  buf_opts = {},
-  win_opts = {},
+views = {
+  finder = {
+    win = {
+      border = "single",
+      kind = "replace",
+      kinds = {},
+      buf_opts = {},
+      win_opts = {},
+    }
+  }
 }
 ```
 
 ### Window Border
 
-**border** (`string`, default: `"single"`)
+**border** (`string`, default: `vim.o.winborder` or `"single"`)
 
 Border style for the explorer window.
 
@@ -404,43 +521,105 @@ Determines how the explorer window is displayed.
 - `"split_right"`: Create vertical split to the right of current window
 - `"split_right_most"`: Create vertical split at the rightmost position
 
-### Window Kind Presets
+### Window Kinds Presets
 
-**kind_presets** (`table`)
+**kinds** (`table`)
 
-Define custom window layouts with specific dimensions.
+Predefined window layouts for each window kind. Each kind can have custom dimensions and positioning.
 
 **Value formats:**
 
-- `"(0,1]rel"`: Relative size (percentage)
-- `"{1...}abs"`: Absolute size (pixels/characters)
+- Percentage: `"70%"` (relative to available space)
+- Absolute: `"30abs"` (absolute characters/lines)
+
+**Available kinds and their default configurations:**
 
 ```lua
-kind_presets = {
-  my_layout = {
-    width = "0.3rel",
-    height = "100abs"
-  }
+kinds = {
+  float = {
+    height = "70%",
+    width = "70%",
+    top = "10%",
+    left = "15%",
+  },
+  replace = {},
+  split_above = {
+    height = "70%",
+  },
+  split_above_all = {
+    height = "70%",
+  },
+  split_below = {
+    height = "70%",
+  },
+  split_below_all = {
+    height = "70%",
+  },
+  split_left = {
+    width = "70%",
+  },
+  split_left_most = {
+    width = "30%",
+  },
+  split_right = {
+    width = "30%",
+  },
+  split_right_most = {
+    width = "30%",
+  },
+}
+```
+
+**Customization example:**
+
+```lua
+kinds = {
+  float = {
+    height = "80%",
+    width = "60%",
+    top = "10%",
+    left = "20%",
+  },
+  split_left_most = {
+    width = "25%",
+  },
 }
 ```
 
 ### Buffer and Window Options
 
 **buf_opts** (`table`)
+
 Custom buffer options applied to the explorer buffer.
 
-**win_opts** (`table`)  
-Custom window options applied to the explorer window.
+**Default buffer options:**
 
 ```lua
 buf_opts = {
-  -- Buffer-specific options
-  modifiable = false,
-},
+  filetype = "fyler",
+  syntax = "fyler",
+  buflisted = false,
+  buftype = "acwrite",
+  expandtab = true,
+  shiftwidth = 2,
+}
+```
+
+**win_opts** (`table`)  
+
+Custom window options applied to the explorer window.
+
+**Default window options:**
+
+```lua
 win_opts = {
-  -- Window-specific options
+  concealcursor = "nvic",
+  conceallevel = 3,
+  cursorline = false,
   number = false,
   relativenumber = false,
+  winhighlight = "Normal:FylerNormal",
+  wrap = false,
 }
 ```
 
@@ -452,33 +631,90 @@ Here's a complete example configuration with common customizations:
 
 ```lua
 require("fyler").setup({
-  close_on_select = false,
-  default_explorer = true,
+  -- Custom hooks
+  hooks = {
+    on_delete = function(path)
+      print("Deleted: " .. path)
+    end,
+    on_rename = function(src_path, dst_path)
+      print("Renamed: " .. src_path .. " -> " .. dst_path)
+    end,
+  },
 
-  git_status = {
-    enabled = true,
-    symbols = {
-      Modified = "●",
-      Added = "✚",
-      Deleted = "✖",
-      Untracked = "★",
+  -- Icon integration
+  integrations = {
+    icon = "mini_icons",
+  },
+
+  -- Finder view configuration
+  views = {
+    finder = {
+      -- Basic options
+      close_on_select = false,
+      default_explorer = true,
+      delete_to_trash = true,
+      follow_current_file = true,
+
+      -- Git integration
+      git_status = {
+        enabled = true,
+        symbols = {
+          Modified = "●",
+          Added = "✚",
+          Deleted = "✖",
+          Untracked = "★",
+        },
+      },
+
+      -- Custom key mappings
+      mappings = {
+        ["<C-c>"] = "CloseView",
+        ["<Tab>"] = "Select",
+        ["s"] = "SelectVSplit",
+        ["i"] = "SelectSplit",
+      },
+
+      -- File system watcher
+      watcher = {
+        enabled = true,
+      },
+
+      -- Indentation guides
+      indentscope = {
+        marker = "┊",
+      },
+
+      -- Window configuration
+      win = {
+        border = "rounded",
+        kind = "split_left_most",
+        kinds = {
+          split_left_most = {
+            width = "25%",
+          },
+          float = {
+            height = "80%",
+            width = "60%",
+            top = "10%",
+            left = "20%",
+          },
+        },
+      },
     },
   },
+})
+```
 
-  mappings = {
-    ["<C-c>"] = "CloseView",
-    ["<Tab>"] = "Select",
-    ["s"] = "SelectVSplit",
-    ["i"] = "SelectSplit",
-  },
+## Minimal Configuration
 
-  win = {
-    border = "rounded",
-    kind = "split_left",
-  },
+For a minimal setup with sensible defaults:
 
-  indentscope = {
-    marker = "┊",
+```lua
+require("fyler").setup({
+  views = {
+    finder = {
+      default_explorer = true,
+    },
   },
 })
 ```
