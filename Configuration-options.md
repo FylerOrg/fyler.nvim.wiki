@@ -530,7 +530,7 @@ Predefined window layouts for each window kind. Each kind can have custom dimens
 **Value formats:**
 
 - Percentage: `"70%"` (relative to available space)
-- Absolute: `"30abs"` (absolute characters/lines)
+- Absolute: `"30"` (absolute columns/lines)
 
 **Available kinds and their default configurations:**
 
