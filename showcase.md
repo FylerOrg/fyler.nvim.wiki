@@ -1,1 +1,7 @@
-Showcases will be available soon!
+<h3 align="center">Create operation</h3>
+
+![showcase-create](https://github.com/user-attachments/assets/78067b5e-c156-446a-b032-6007579446b0)
+
+<h3 align="center">Delete operation</h3>
+
+![showcase-delete](https://github.com/user-attachments/assets/bce714d5-a00d-4513-8211-5d642e65b202)
