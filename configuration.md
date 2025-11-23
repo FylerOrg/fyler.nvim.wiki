@@ -150,8 +150,8 @@ end
 - **on_rename** is used to call some action when fyler renames any item.
 
 ```lua
-on_rename = function(path)
-  print('RENAMED: ' .. path) -- You can do anything whenever an item Renamed
+on_rename = function(src, dst)
+  print('RENAMED: ' .. src .. ' > ' .. dst) -- You can do anything whenever an item Renamed
 end
 ```
 
