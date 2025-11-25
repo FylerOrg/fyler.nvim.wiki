@@ -1,7 +1,7 @@
 ## structure
 
 ```lua
-{
+require("fyler").setup({
   hooks = {
     -- hooks
   },
@@ -13,7 +13,7 @@
   views = {
     -- view
   },
-}
+})
 ```
 
 ## hooks
