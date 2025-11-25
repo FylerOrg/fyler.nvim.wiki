@@ -1,134 +1,4 @@
-### Default options
-
-```lua
-{
-  hooks = {},
-  integrations = {
-    icon = "mini_icons",
-  },
-  views = {
-    finder = {
-      close_on_select = true,
-      confirm_simple = false,
-      default_explorer = false,
-      delete_to_trash = false,
-      git_status = {
-        enabled = true,
-        symbols = {
-          Untracked = "?",
-          Added = "+",
-          Modified = "*",
-          Deleted = "x",
-          Renamed = ">",
-          Copied = "~",
-          Conflict = "!",
-          Ignored = "#",
-        },
-      },
-      icon = {
-        directory_collapsed = nil,
-        directory_empty = nil,
-        directory_expanded = nil,
-      },
-      indentscope = {
-        enabled = true,
-        group = "FylerIndentMarker",
-        marker = "│",
-      },
-      mappings = {
-        ["q"] = "CloseView",
-        ["<CR>"] = "Select",
-        ["<C-t>"] = "SelectTab",
-        ["|"] = "SelectVSplit",
-        ["-"] = "SelectSplit",
-        ["^"] = "GotoParent",
-        ["="] = "GotoCwd",
-        ["."] = "GotoNode",
-        ["#"] = "CollapseAll",
-        ["<BS>"] = "CollapseNode",
-      },
-      mappings_opts = {
-        nowait = false,
-        noremap = true,
-        silent = true,
-      },
-      follow_current_file = true,
-      watcher = {
-        enabled = false,
-      },
-      win = {
-        border = vim.o.winborder == "" and "single" or vim.o.winborder,
-        buf_opts = {
-          filetype = "fyler",
-          syntax = "fyler",
-          buflisted = false,
-          buftype = "acwrite",
-          expandtab = true,
-          shiftwidth = 2,
-        },
-        kind = "replace",
-        kinds = {
-          float = {
-            height = "70%",
-            width = "70%",
-            top = "10%",
-            left = "15%",
-          },
-          replace = {},
-          split_above = {
-            height = "70%",
-          },
-          split_above_all = {
-            height = "70%",
-            win_opts = {
-              winfixheight = true,
-            },
-          },
-          split_below = {
-            height = "70%",
-          },
-          split_below_all = {
-            height = "70%",
-            win_opts = {
-              winfixheight = true,
-            },
-          },
-          split_left = {
-            width = "30%",
-          },
-          split_left_most = {
-            width = "30%",
-            win_opts = {
-              winfixwidth = true,
-            },
-          },
-          split_right = {
-            width = "30%",
-          },
-          split_right_most = {
-            width = "30%",
-            win_opts = {
-              winfixwidth = true,
-            },
-          },
-        },
-        win_opts = {
-          concealcursor = "nvic",
-          conceallevel = 3,
-          cursorline = false,
-          number = false,
-          relativenumber = false,
-          winhighlight = "Normal:FylerNormal,NormalNC:FylerNormalNC",
-          wrap = false,
-          signcolumn = "no",
-        },
-      },
-    },
-  },
-}
-```
-
-### Hooks
+## hooks
 
 - **on_highlight** is used to change highlight groups with more control over colors.
 
@@ -155,7 +25,7 @@ on_rename = function(src, dst)
 end
 ```
 
-### Integrations.Icon
+## integration.icon
 
 - **icon** is used to change icon provider as follows:
 
@@ -178,5 +48,134 @@ end
       return "F", "FylerFSDirectoryIcon"
     end
   end
+}
+```
+
+## view
+
+This is common configuration among all available views.
+
+```lua
+{
+  mappings = {
+    -- Mappings can be defined in the following format.
+    -- [<key>] = string|fun(self: Finder)
+
+    -- String will be mapped to existing action
+    ["<key>"] = "<action_name>",
+
+    -- function will be mapped to standalone action
+    ["<key>"] = function(self)
+      -- you custom logic 
+    end
+  },
+
+  -- Options that will be passed down to vim.keymap.set(<mode>, <key>, <string|function>, <mappings_opts>)
+  -- See: vim.keymap.set
+  mappings_opts = {
+    nowait = false,
+    noremap = true,
+    silent = true,
+  },
+
+  -- View window can be customized in the following format
+  win = {
+    -- See: winborder
+    border = "<border>",
+
+    -- See: nvim_set_option
+    buf_opts = { ... },
+
+    -- Define type of window kind:
+    -- - float
+    -- - replace
+    -- - split_left
+    -- - split_left_most
+    -- - split_above
+    -- - split_above_all
+    -- - split_right
+    -- - split_right_most
+    -- - split_below
+    -- - split_below_all
+    kind = "<kind>",
+
+    -- Define new kind or overwrite existing kind
+    kinds = {
+      ["<kind_name>"] = { ... }
+    },
+
+    -- See: nvim_set_option
+    win_opts = {}
+  }
+}
+```
+
+> [!NOTE]
+> **Some useful links**
+>
+> - [Discussion 177](https://github.com/A7Lavinraj/fyler.nvim/discussions/177#discussioncomment-15056045)
+
+## views.finder
+
+```lua
+{
+  -- Automatically close when a file open with finder
+  close_on_select = "<boolean>",
+
+  -- Skips confirmation for simple edits with following condition:
+  -- CREATE <= 5 && DELETE == 0 && MOVE <= 1 && COPY <= 1
+  confirm_simple = "<boolean>",
+
+  -- Replace NETRW with finder
+  default_explorer = "<boolean>",
+
+  -- Delete to trash
+  -- NOTE: This feature is still in experimental state
+  delete_to_trash = "<boolean>",
+
+  git_status = {
+    -- enable/disable git status column
+    enabled = "<boolean>",
+
+    -- symbols mapping for following:
+    -- - Untracked
+    -- - Added
+    -- - Modified
+    -- - Deleted
+    -- - Renamed
+    -- - Copied
+    -- - Conflict
+    -- - Ignored
+    symbols = {
+      ["<type>"] = "<string>"
+    }
+  },
+
+  -- Overwrite directory icons for different states
+  icon = {
+    directory_collapsed = "<icon>",
+    directory_empty = "<icon>",
+    directory_expanded = "<icon>",
+  },
+
+  -- Indentation guides
+  indentscope = {
+    -- Enable/disable git status column
+    enabled = "<boolean>",
+
+    -- Highlight group
+    group = "<hl_group>",
+
+    -- Marker used for indentation
+    marker = "<icon>",
+  },
+
+  -- Auto focus current file
+  follow_current_file = "<boolean>",
+
+  -- File system watching
+  watcher = {
+    enabled = "<boolean>",
+  },
 }
 ```
