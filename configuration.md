@@ -1,3 +1,21 @@
+## structure
+
+```lua
+{
+  hooks = {
+    -- hooks
+  },
+
+  integrations = {
+    -- integrations
+  },
+
+  views = {
+    -- view
+  },
+}
+```
+
 ## hooks
 
 - **on_highlight** is used to change highlight groups with more control over colors.
@@ -25,9 +43,16 @@ on_rename = function(src, dst)
 end
 ```
 
-## integration.icon
+## integrations
 
-- **icon** is used to change icon provider as follows:
+This table is used to define integrations with other plugins(only supported ones) as follows.
+
+- [mini.icons](https:/github.com/nvim-mini/mini.icons)
+- [nvim-web-devicons](https:/github.com/nvim-mini/mini.icons)
+
+## integrations.icon
+
+**icon** is used to change icon provider as follows:
 
 ```lua
 -- No icons
@@ -147,7 +172,7 @@ This is common configuration among all available views.
     -- - Conflict
     -- - Ignored
     symbols = {
-      ["<type>"] = "<icon>"
+      ["<type>"] = "<string>"
     }
   },
 
