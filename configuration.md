@@ -147,7 +147,7 @@ This is common configuration among all available views.
     -- - Conflict
     -- - Ignored
     symbols = {
-      ["<type>"] = "<string>"
+      ["<type>"] = "<icon>"
     }
   },
 
