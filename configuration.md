@@ -271,7 +271,8 @@ This is common configuration among all available views.
 > [!NOTE]
 > **Some useful links**
 >
-> - [Discussion 177](https://github.com/A7Lavinraj/fyler.nvim/discussions/177#discussioncomment-15056045)
+> - [Discussion 177](https://github.com/A7Lavinraj/fyler.nvim/discussions/177)
+> - [Discussion 241](https://github.com/A7Lavinraj/fyler.nvim/discussions/241)
 
 ## views.finder
 
