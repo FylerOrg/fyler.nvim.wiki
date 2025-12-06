@@ -187,10 +187,6 @@ end
 
 This table is used to define integrations with other plugins(only supported ones) as follows.
 
-- [mini.icons](https://github.com/nvim-mini/mini.icons)
-- [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
-- [nvim-window-picker](https://github.com/s1n7ax/nvim-window-picker)
-
 ### integrations.icon
 
 Icon provider for file and directory icons.
@@ -203,8 +199,8 @@ integrations = {
 
 Providers:
 
-- `"mini_icons"`: Uses nvim-mini/mini.icons (default)
-- `"nvim_web_devicons"`: Uses nvim-tree/nvim-web-devicons
+- `"mini_icons"`: Uses [nvim-mini/mini.icons](https://github.com/nvim-mini/mini.icons) (default)
+- `"nvim_web_devicons"`: Uses [nvim-tree/nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
 - `"vim_nerdfont"`: Uses lambdalisue/vim-nerdfont
 - `"none"`: Disables icons
 - Custom function:
@@ -234,7 +230,7 @@ integrations = {
 Providers:
 
 - `"builtin"`: Floating labels on windows. Options: `chars` (default: "asdfghjkl;")
-- `"nvim-window-picker"`: Uses s1n7ax/nvim-window-picker. Options passed to `pick_window()`.
+- `"nvim-window-picker"`: Uses [s1n7ax/nvim-window-picker](https://github.com/s1n7ax/nvim-window-picker). `opts` is passed to its `pick_window()` function.
 - Custom function: `function(win_filter, onsubmit, opts)`
   - `win_filter`: list of window IDs to exclude from selection (e.g. the fyler window)
   - `onsubmit`: callback function, call with selected window ID or nil to cancel
