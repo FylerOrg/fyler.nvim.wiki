@@ -187,8 +187,8 @@ end
 
 This table is used to define integrations with other plugins(only supported ones) as follows.
 
-- [mini.icons](https:/github.com/nvim-mini/mini.icons)
-- [nvim-web-devicons](https:/github.com/nvim-tree/nvim-web-devicons)
+- [mini.icons](https://github.com/nvim-mini/mini.icons)
+- [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
 - [nvim-window-picker](https://github.com/s1n7ax/nvim-window-picker)
 
 ### integrations.icon
