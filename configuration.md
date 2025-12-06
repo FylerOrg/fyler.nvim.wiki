@@ -201,7 +201,7 @@ Providers:
 
 - `"mini_icons"`: Uses [nvim-mini/mini.icons](https://github.com/nvim-mini/mini.icons) (default)
 - `"nvim_web_devicons"`: Uses [nvim-tree/nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
-- `"vim_nerdfont"`: Uses lambdalisue/vim-nerdfont
+- `"vim_nerdfont"`: Uses [lambdalisue/vim-nerdfont](https://github.com/lambdalisue/vim-nerdfont)
 - `"none"`: Disables icons
 - Custom function:
 
