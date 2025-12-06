@@ -27,6 +27,10 @@ require("fyler").setup({
   hooks = {},
   integrations = {
     icon = "mini_icons",
+    winpick = {
+      provider = "builtin",
+      opts = {},
+    },
   },
   views = {
     finder = {
@@ -184,23 +188,28 @@ end
 This table is used to define integrations with other plugins(only supported ones) as follows.
 
 - [mini.icons](https:/github.com/nvim-mini/mini.icons)
-- [nvim-web-devicons](https:/github.com/nvim-mini/mini.icons)
+- [nvim-web-devicons](https:/github.com/nvim-tree/nvim-web-devicons)
+- [nvim-window-picker](https://github.com/s1n7ax/nvim-window-picker)
 
-## integrations.icon
+### integrations.icon
 
-**icon** is used to change icon provider as follows:
+Icon provider for file and directory icons.
 
 ```lua
--- No icons
-{ icon = "none" }
+integrations = {
+  icon = "mini_icons",  -- default
+}
+```
 
--- mini.icons
-{ icon = "mini_icons" }
+Providers:
 
--- nvim-web-devicons
-{ icon = "nvim_web_devicons" }
+- `"mini_icons"`: Uses nvim-mini/mini.icons (default)
+- `"nvim_web_devicons"`: Uses nvim-tree/nvim-web-devicons
+- `"vim_nerdfont"`: Uses lambdalisue/vim-nerdfont
+- `"none"`: Disables icons
+- Custom function:
 
--- custom
+```lua
 {
   icon = function(item_type, path)
     if item_type == "directory" then
@@ -209,6 +218,37 @@ This table is used to define integrations with other plugins(only supported ones
       return "F", "FylerFSDirectoryIcon"
     end
   end
+}
+```
+
+### integrations.winpick
+
+Window picker for selecting which window to open files in (split kinds).
+
+```lua
+integrations = {
+  winpick = "builtin",  -- or { provider = "builtin", opts = {} }
+}
+```
+
+Providers:
+
+- `"builtin"`: Floating labels on windows. Options: `chars` (default: "asdfghjkl;")
+- `"nvim-window-picker"`: Uses s1n7ax/nvim-window-picker. Options passed to `pick_window()`.
+- Custom function: `function(win_filter, onsubmit, opts)`
+  - `win_filter`: list of window IDs to exclude from selection (e.g. the fyler window)
+  - `onsubmit`: callback function, call with selected window ID or nil to cancel
+  - `opts`: the `opts` table from the winpick config
+
+Custom winpick function example:
+
+```lua
+integrations = {
+  winpick = function(win_filter, onsubmit, opts)
+    local winid = do_something_to_get_winid()
+    onsubmit(winid)
+  end,
+  opts = {}, -- this is what is passed as opts to the above function
 }
 ```
 
