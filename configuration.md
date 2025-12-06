@@ -229,7 +229,7 @@ integrations = {
 
 Providers:
 
-- `"builtin"`: Floating labels on windows. Options: `chars` (default: "asdfghjkl;")
+- `"builtin"`: Floating labels on windows. Options: `chars` (default: `"asdfghjkl;"`)
 - `"nvim-window-picker"`: Uses [s1n7ax/nvim-window-picker](https://github.com/s1n7ax/nvim-window-picker). `opts` is passed to its `pick_window()` function.
 - Custom function: `function(win_filter, onsubmit, opts)`
   - `win_filter`: list of window IDs to exclude from selection (e.g. the fyler window)
