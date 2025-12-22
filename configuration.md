@@ -38,17 +38,19 @@ require("fyler").setup({
       confirm_simple = false,
       default_explorer = false,
       delete_to_trash = false,
-      git_status = {
-        enabled = true,
-        symbols = {
-          Untracked = "?",
-          Added = "+",
-          Modified = "*",
-          Deleted = "x",
-          Renamed = ">",
-          Copied = "~",
-          Conflict = "!",
-          Ignored = "#",
+      columns = {
+        git = {
+          enabled = true,
+          symbols = {
+            Untracked = "?",
+            Added = "+",
+            Modified = "*",
+            Deleted = "x",
+            Renamed = ">",
+            Copied = "~",
+            Conflict = "!",
+            Ignored = "#",
+          },
         },
       },
       icon = {
@@ -265,7 +267,7 @@ This is common configuration among all available views.
 
     -- function will be mapped to standalone action
     ["<key>"] = function(self)
-      -- you custom logic 
+      -- you custom logic
     end
   },
 
@@ -330,22 +332,24 @@ This is common configuration among all available views.
   -- NOTE: This feature is still in experimental state
   delete_to_trash = "<boolean>",
 
-  git_status = {
-    -- enable/disable git status column
-    enabled = "<boolean>",
+  columns = {
+    git = {
+      -- enable/disable git status column
+      enabled = "<boolean>",
 
-    -- symbols mapping for following:
-    -- - Untracked
-    -- - Added
-    -- - Modified
-    -- - Deleted
-    -- - Renamed
-    -- - Copied
-    -- - Conflict
-    -- - Ignored
-    symbols = {
-      ["<type>"] = "<string>"
-    }
+      -- symbols mapping for following:
+      -- - Untracked
+      -- - Added
+      -- - Modified
+      -- - Deleted
+      -- - Renamed
+      -- - Copied
+      -- - Conflict
+      -- - Ignored
+      symbols = {
+        ["<type>"] = "<string>"
+      }
+    },
   },
 
   -- Overwrite directory icons for different states
