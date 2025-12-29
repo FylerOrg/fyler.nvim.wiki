@@ -332,6 +332,9 @@ This is common configuration among all available views.
   -- NOTE: This feature is still in experimental state
   delete_to_trash = "<boolean>",
 
+  -- default: { "git", "diagnostic" }
+  columns_order = { "<column_name_1>", "<column_name_2>" },
+
   columns = {
     git = {
       -- enable/disable git status column
@@ -346,6 +349,20 @@ This is common configuration among all available views.
       -- - Copied
       -- - Conflict
       -- - Ignored
+      symbols = {
+        ["<type>"] = "<string>"
+      }
+    },
+
+    diagnostic = {
+      -- enable/disable diagnostic column
+      enabled = "<boolean>",
+
+      -- symbols mapping for following:
+      -- - Error
+      -- - Warn
+      -- - Info
+      -- - Hint
       symbols = {
         ["<type>"] = "<string>"
       }
