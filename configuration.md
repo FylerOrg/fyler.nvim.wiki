@@ -60,8 +60,10 @@ require("fyler").setup({
       },
       indentscope = {
         enabled = true,
-        group = "FylerIndentMarker",
-        marker = "│",
+        markers = {
+          { "│", "FylerIndentMarker" },
+          { "└", "FylerIndentMarker" },
+        },
       },
       mappings = {
         ["q"] = "CloseView",
@@ -381,11 +383,11 @@ This is common configuration among all available views.
     -- Enable/disable git status column
     enabled = "<boolean>",
 
-    -- Highlight group
-    group = "<hl_group>",
-
-    -- Marker used for indentation
-    marker = "<icon>",
+    -- Markers used for indentation
+    markers = { 
+      { "<icon>", "<string>" },
+      { "<icon>", "<string>" },
+    },
   },
 
   -- Auto focus current file
