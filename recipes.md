@@ -23,12 +23,10 @@ local default_opts = {
 local finder = finders.new_async_job({
   command_generator = function() return { 'zoxide', 'query', '--list' } end,
   entry_maker = function(entry)
-    if not entry or entry == '' then return nil end
-
-    local display_name = vim.fn.fnamemodify(entry, ':t')
+    if not entry or #entry == 0 then return nil end
     return {
       value = entry,
-      display = display_name .. ' (' .. entry .. ')',
+      display = entry,
       ordinal = entry,
     }
   end,
@@ -59,4 +57,23 @@ return telescope.register_extension({
     end,
   },
 })
+```
+## MiniExtra picker with zoxide
+```lua
+require('mini.extra').pickers.fyler_zoxide = function(local_opts, opts)
+	local_opts = local_opts or {}
+	opts = opts or {}
+
+	local source = vim.tbl_deep_extend('force', {
+		name = 'Fyler Zoxide',
+		choose = vim.schedule_wrap(function(item)
+			require('fyler').open({ root_path = item })
+		end),
+	}, local_opts.source or {})
+
+	return require('mini.pick').builtin.cli(
+		{ command = { 'zoxide', 'query', '--list' } },
+		vim.tbl_deep_extend('force', { source = source }, opts)
+	)
+end
 ```
