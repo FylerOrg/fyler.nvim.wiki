@@ -61,19 +61,19 @@ return telescope.register_extension({
 ## MiniExtra picker with zoxide
 ```lua
 require('mini.extra').pickers.fyler_zoxide = function(local_opts, opts)
-	local_opts = local_opts or {}
-	opts = opts or {}
-
-	local source = vim.tbl_deep_extend('force', {
-		name = 'Fyler Zoxide',
-		choose = vim.schedule_wrap(function(item)
-			require('fyler').open({ root_path = item })
-		end),
-	}, local_opts.source or {})
-
-	return require('mini.pick').builtin.cli(
-		{ command = { 'zoxide', 'query', '--list' } },
-		vim.tbl_deep_extend('force', { source = source }, opts)
-	)
+  local_opts = local_opts or {}
+  opts = opts or {}
+                                                                        
+  local source = vim.tbl_deep_extend('force', {
+    name = 'Fyler Zoxide',
+    choose = vim.schedule_wrap(function(item)
+      require('fyler').open({ root_path = item })
+    end),
+  }, local_opts.source or {})
+                                                                        
+  return require('mini.pick').builtin.cli(
+    { command = { 'zoxide', 'query', '--list' } },
+    vim.tbl_deep_extend('force', { source = source }, opts)
+  )
 end
 ```
