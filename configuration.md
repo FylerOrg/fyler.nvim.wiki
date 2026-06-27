@@ -1,135 +1,265 @@
-| Name                           | Default     | Possible Values                                                                             |
-| ------------------------------ | ----------- | ------------------------------------------------------------------------------------------- |
-| `auto_confirm_simple_mutation` | `false`     | `boolean` — skip confirm for ≤1 copy, ≤1 move, ≤1 delete, ≤5 creates                        |
-| `bound_cursor`                 | `true`      | `boolean` — restrict cursor from moving outside editable region                             |
-| `buf_opts`                     | `{}`        | `table<string, any>` — passed to `nvim_set_option_value`                                    |
-| `extensions`                   | `{}`        | `string[]` — `'git'`, `'trash'`, `'watcher'` (see [`config.extensions`](#configextensions)) |
-| `follow_current_file`          | `true`      | `boolean` — auto-follow the active file in the finder                                       |
-| `hooks`                        | `{}`        | See [`config.hooks`](#confighooks)                                                          |
-| `integrations`                 | `{}`        | See [`config.integrations`](#configintegrations)                                            |
-| `kind`                         | `'replace'` | `string` — see [`kind`](#kind)                                                              |
-| `kind_presets`                 | `{...}`     | `table<string, …>` — see [`config.kind_presets`](#configkind_presets)                       |
-| `mappings`                     | `{...}`     | See [`config.mappings.*`](#configmappings)                                                  |
-| `ui`                           | `{...}`     | See [`config.ui`](#configui)                                                                |
-| `use_as_default_explorer`      | `true`      | `boolean` — replace Netrw as default file explorer                                          |
-| `win_opts`                     | `{}`        | `table<string, any>` — passed to `nvim_set_option_value`                                    |
+```lua
+local fyler = require('fyler')
 
-## `kind`
+fyler.setup({
+  -- Whether to skip confirmation for "simple" mutations. A simple mutation
+  -- follows: copy <= 1 and create <= 5 and delete <= 0 and move <= 1
+  auto_confirm_simple_mutation = false,
+  -- Restricts cursor from moving outside editable region
+  bound_cursor = true,
+  -- Buffer-local options applied to the finder buffer
+  -- (see: nvim_set_option_value)
+  buf_opts = {},
+  -- Follow current file
+  follow_current_file = true,
+  -- Table of extensions to enable (e.g., 'git', 'trash', 'watcher')
+  extensions = {},
+  -- Event hooks for custom behavior (on_highlight, on_delete, on_rename)
+  hooks = {},
+  -- External integrations (e.g., icon provider)
+  integrations = {},
+  -- Window-local options applied to the finder window
+  -- (see: nvim_set_option_value)
+  win_opts = {},
+  -- Buffer kind to use globally.
+  kind = 'replace',
+  -- Per-kind preset overrides. Each preset can contain mappings,
+  -- buf_opts, win_opts, and any window layout fields
+  kind_presets = {
+    floating = {
+      -- Border style (see: :h winborder)
+      border = 'single',
+      -- Size of buffer:
+      -- - string with '%' for relative (e.g. '70%')
+      -- - number for absolute
+      height = '80%',
+      mappings = {
+        n = {
+          ['<CR>'] = {
+            action = 'select',
+            args = { close = true, pick = false },
+          },
+        },
+      },
+      width = '60%',
+      -- Horizontal alignment: 'start' | 'center' | 'end'
+      col = 'center',
+      -- Vertical alignment: 'start' | 'center' | 'end'
+      row = 'center',
+    },
+    replace = {
+      mappings = {
+        n = {
+          ['<CR>'] = {
+            action = 'select',
+            args = { close = true, pick = false },
+          },
+        },
+      },
+    },
+    split_above = { height = '50%' },
+    split_above_all = { height = '50%' },
+    split_below = { height = '50%' },
+    split_below_all = { height = '50%' },
+    split_left = { width = '25%' },
+    split_left_most = { width = '25%' },
+    split_right = { width = '25%' },
+    split_right_most = { width = '25%' },
+  },
+  -- Key mappings organized by mode (see: fyler.Mapping)
+  mappings = {
+    n = {
+      ['-'] = {
+        action = 'visit',
+        args = { parent = true },
+      },
+      ['.'] = {
+        action = 'visit',
+        args = { cursor = true },
+      },
+      ['<BS>'] = {
+        action = 'shrink',
+        args = { parent = true },
+      },
+      ['<C-R>'] = {
+        action = 'refresh',
+        args = { recursive = true, force = true },
+      },
+      ['<C-S>'] = {
+        action = 'select',
+        args = { split = true },
+      },
+      ['<C-T>'] = {
+        action = 'select',
+        args = { tabedit = true },
+      },
+      ['<C-V>'] = {
+        action = 'select',
+        args = { vsplit = true },
+      },
+      ['<CR>'] = {
+        action = 'select',
+        args = { pick = true },
+      },
+      ['='] = {
+        action = 'visit',
+      },
+      ['g.'] = {
+        action = 'toggle_ui',
+        args = { 'hidden_items' },
+      },
+      ['gi'] = {
+        action = 'toggle_ui',
+        args = { 'indent_guides' },
+      },
+      ['q'] = {
+        action = 'close',
+      },
+    },
+  },
+  -- UI configuration
+  ui = {
+    hidden_items = {
+      -- Toggleable pre-defined switches (e.g. 'dotfiles' to hide files).
+      switches = { 'dotfiles' },
+      -- Toggleable patterns (Lua patterns matched against the full path).
+      patterns = {},
+      -- Always visible items matching these patterns, even if they would
+      -- normally be hidden.
+      always_visible = {},
+      -- Always hide items matching these patterns, even if they would
+      -- normally be visible.
+      always_hidden = {},
+    },
+    -- Whether to draw indent guides at each depth level.
+    indent_guides = false,
+  },
+})
+```
 
-| Value                | Description                       |
-| -------------------- | --------------------------------- |
-| `'floating'`         | Centered floating window          |
-| `'replace'`          | Replaces the current window       |
-| `'split_above'`      | Split above the current window    |
-| `'split_above_all'`  | Split above all windows           |
-| `'split_below'`      | Split below the current window    |
-| `'split_below_all'`  | Split below all windows           |
-| `'split_left'`       | Split left of the current window  |
-| `'split_left_most'`  | Split left of all windows         |
-| `'split_right'`      | Split right of the current window |
-| `'split_right_most'` | Split right of all windows        |
+Configuration follows a 3-layer customization model with increasing
+priority - global defaults, kind preset overrides, and per-instance
+options at Open time. Each layer merges on top of the previous one.
 
-## `config.hooks`
+- `auto_confirm_simple_mutation` is a boolean value which determine
+  whether to skip confirmation for mutation or not.
+- `bound_cursor` is a boolean value which determine whether bound
+  cursor to functional section or not.
+- `buf_opts` is a table value which determine buffer local options.
+- `follow_current_file` is a boolean value which determine
+  whether to follow current file.
+- `extensions` is a table value which determine which
+  extensions to include and how to configure them.
+  for example:
 
-| Name           | Default               | Possible Values                                                                    |
-| -------------- | --------------------- | ---------------------------------------------------------------------------------- |
-| `on_delete`    | deletes Neovim buffer | `fun(path: string)` — called after file deletion                                   |
-| `on_highlight` | —                     | `fun(highlights: table, palette: table)` — customize highlights before they're set |
-| `on_rename`    | renames Neovim buffer | `fun(old_path: string, new_path: string)` — called after file rename               |
+```lua
+{
+  -- Enable git extension
+  git = { enabled = true }
+  -- Enable git extension with right aligned icons
+  git = { enabled = true, inline = false }
+  -- Enable trash extension
+  trash = { enabled = true }
+  -- Enable watcher extension
+  watcher = { enabled = true }
+}
+```
 
-## `config.integrations`
+- `hooks` is a table value which determine custom event hooks.
+  Each hook is an optional function called when the corresponding event
+  occurs: `on_delete(path)` when a file is deleted,
+  `on_highlight(highlights, palette)` for highlight customization,
+  and `on_rename(old_path, new_path)` when a file is renamed.
+  for example:
 
-| Name   | Default | Possible Values                                                 |
-| ------ | ------- | --------------------------------------------------------------- |
-| `icon` | —       | One of: `'mini_icons'`, `'nvim_web_devicons'`, `'vim_nerdfont'` |
+```lua
+{
+  -- Called when a file is deleted
+  on_delete = function(path)
+    -- custom delete logic
+  end,
+  -- Called when a file is renamed
+  on_rename = function(old_path, new_path)
+    -- custom rename logic
+  end,
+}
+```
 
-## `config.ui`
+- `integrations` is a table value which determine external integrations
+  to use. for example:
 
-| Name            | Default | Possible Values                                       |
-| --------------- | ------- | ----------------------------------------------------- |
-| `hidden_items`  | `{...}` | See [`config.ui.hidden_items`](#configuihidden_items) |
-| `indent_guides` | `false` | `boolean` — draw indent guides at each depth level    |
+```lua
+{
+  -- Use mini.icons as the icon provider
+  icon = 'mini_icons'
+}
+{
+  -- Use nvim-web-devicons as the icon provider
+  icon = 'nvim_web_devicons'
+}
+{
+  -- Use Nerd Font icons
+  icon = 'vim_nerdfont'
+}
+```
 
-### `config.ui.hidden_items`
+- `win_opts` is a table value which determine window local options.
+- `kind` is a string value which determines which window style to
+  use. Possible values are `floating`, `replace`, `split_left`,
+  `split_left_most`, `split_above`, `split_above_all`, `split_right`,
+  `split_right_most`, `split_below`, `split_below_all`
+- `kind_presets` is a table value which determine the kind level
+  configuration which has higher priority in merging of configurations.
+  It follow almost everything from the top-level fields.
+- `mappings` is table value which determine keymaps configuration to
+  apply. Format for defining a mapping is as follows:
 
-| Name             | Default        | Possible Values                                                              |
-| ---------------- | -------------- | ---------------------------------------------------------------------------- |
-| `switches`       | `{'dotfiles'}` | `string[]` — pre-defined toggles. `'dotfiles'` hides files starting with `.` |
-| `patterns`       | `{}`           | `string[]` — toggleable Lua patterns matched against full path               |
-| `always_visible` | `{}`           | `string[]` — Lua patterns always shown even if normally hidden               |
-| `always_hidden`  | `{}`           | `string[]` — Lua patterns always hidden even if normally visible             |
+```lua
+{
+  -- Builtin mapping
+  ['<key>'] = {
+    action = '<builtin_action_name>',
+    args = { <builtin_action_args> }
+  }
+}
+{
+  -- Custom mapping
+  ['<key>'] = {
+    action = function(instance)
+      -- custom logic
+    end,
+    args = { <custom_action_args> }
+  }
+}
+{
+  -- Disable mapping
+  ['<key>'] = { disabled = true }
+}
+```
 
-## `config.kind_presets`
+- `ui` is a table value which determine the UI behaviour.
+  It is the combination of `hidden_items` and `indent_guides` where
+  `hidden_items` further has `always_hidden`, `always_visible`,
+  `patterns`, and `switches` list of patterns. While `indent_guides`
+  is a boolean value which shows indentation guides in the buffer.
+  for example:
 
-Keys are any [`kind`](#kind) value.
+```lua
+{
+  hidden_items = {
+    -- Toggleable pre-defined switches (e.g. dotfiles)
+    switches = { 'dotfiles' },
+    -- Toggleable Lua patterns matched against the full path
+    patterns = { '%.class$' },
+    -- Always visible items matching these patterns
+    always_visible = { '^/home' },
+    -- Always hidden items matching these patterns
+    always_hidden = { 'node_modules' },
+  },
+  -- Whether to draw indent guides
+  indent_guides = true,
+}
+```
 
-### Layout fields (inherited by all presets)
-
-| Name     | Default | Possible Values                                                      |
-| -------- | ------- | -------------------------------------------------------------------- |
-| `col`    | —       | `integer` or [`alignment`](#alignment) — horizontal position         |
-| `height` | —       | `integer` (absolute) or `string` with `'%'` (relative, e.g. `'80%'`) |
-| `row`    | —       | `integer` or [`alignment`](#alignment) — vertical position           |
-| `width`  | —       | `integer` (absolute) or `string` with `'%'` (relative, e.g. `'60%'`) |
-
-### `alignment`
-
-| Value      | Description                   |
-| ---------- | ----------------------------- |
-| `'start'`  | Align to start (top / left)   |
-| `'center'` | Center align                  |
-| `'end'`    | Align to end (bottom / right) |
-
-## `config.mappings.*`
-
-Keymap entry structure. Organized as `mappings.<mode>.<key> = { ... }`.
-
-| Name       | Default | Possible Values                                                                       |
-| ---------- | ------- | ------------------------------------------------------------------------------------- |
-| `action`   | —       | `string` (built-in action name) or `fun(self: Finder, args: table)` — custom function |
-| `args`     | —       | `table` — arguments passed to the action                                              |
-| `disabled` | —       | `boolean` — set `true` to disable a default mapping                                   |
-| `opts`     | —       | `table` — additional options for `vim.keymap.set`                                     |
-
-### Default Mappings
-
-| Mode | Key     | Action      | Args                                 |
-| ---- | ------- | ----------- | ------------------------------------ |
-| `n`  | `-`     | `visit`     | `{ parent = true }`                  |
-| `n`  | `.`     | `visit`     | `{ cursor = true }`                  |
-| `n`  | `<BS>`  | `shrink`    | `{ parent = true }`                  |
-| `n`  | `<C-R>` | `refresh`   | `{ recursive = true, force = true }` |
-| `n`  | `<C-S>` | `select`    | `{ split = true }`                   |
-| `n`  | `<C-T>` | `select`    | `{ tabedit = true }`                 |
-| `n`  | `<C-V>` | `select`    | `{ vsplit = true }`                  |
-| `n`  | `<CR>`  | `select`    | —                                    |
-| `n`  | `=`     | `visit`     | —                                    |
-| `n`  | `g.`    | `toggle_ui` | `{ 'hidden_items' }`                 |
-| `n`  | `gi`    | `toggle_ui` | `{ 'indent_guides' }`                |
-| `n`  | `q`     | `close`     | —                                    |
-
-## `config.extensions`
-
-Each extension is enabled by including its name in the `extensions` array (e.g. `extensions = { 'git', 'trash', 'watcher' }`). Its config fields are then set under `config.extensions.<name>`.
-
-### `config.extensions.git`
-
-| Name      | Default | Possible Values                                                                                   |
-| --------- | ------- | ------------------------------------------------------------------------------------------------- |
-| `enabled` | `true`  | `boolean` — enable git status display                                                             |
-| `icons`   | `{...}` | `table<string, { icon: string, hl: string }>` — maps git status codes to icon and highlight group |
-| `inline`  | `true`  | `boolean` — show icons inline vs. right-aligned in the gutter                                     |
-
-### `config.extensions.trash`
-
-| Name      | Default | Possible Values                                                                       |
-| --------- | ------- | ------------------------------------------------------------------------------------- |
-| `enabled` | `false` | `boolean` — must be `true` to send deleted files to trash instead of permanent delete |
-
-### `config.extensions.watcher`
-
-| Name              | Default | Possible Values                                            |
-| ----------------- | ------- | ---------------------------------------------------------- |
-| `enabled`         | `true`  | `boolean` — enable filesystem watching for auto-refresh    |
-| `debounce_ms`     | `200`   | `integer` — debounce interval in milliseconds              |
-| `known_git_roots` | `{}`    | `table<string, boolean>` — auto-populated by git extension |
+- `use_as_default_explorer` is a boolean value which determine
+  whether to use finder as the default file explorer.
