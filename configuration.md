@@ -72,48 +72,65 @@ fyler.setup({
       ['-'] = {
         action = 'visit',
         args = { parent = true },
+        desc = 'Go to parent directory',
       },
       ['.'] = {
         action = 'visit',
         args = { cursor = true },
+        desc = 'Enter directory under cursor',
       },
       ['<BS>'] = {
         action = 'shrink',
         args = { parent = true },
+        desc = 'Collapse parent directory',
       },
       ['<C-R>'] = {
         action = 'refresh',
         args = { recursive = true, force = true },
+        desc = 'Force refresh tree',
       },
       ['<C-S>'] = {
         action = 'select',
         args = { split = true },
+        desc = 'Open in horizontal split',
       },
       ['<C-T>'] = {
         action = 'select',
         args = { tabedit = true },
+        desc = 'Open in new tab',
       },
       ['<C-V>'] = {
         action = 'select',
         args = { vsplit = true },
+        desc = 'Open in vertical split',
       },
       ['<CR>'] = {
         action = 'select',
         args = { pick = true },
+        desc = 'Open with window picker',
+      },
+      ['<2-LeftMouse>'] = {
+        action = 'select',
+        args = { pick = true },
+        desc = 'Open with window picker',
       },
       ['='] = {
         action = 'visit',
+        desc = 'Go to root directory',
       },
       ['g.'] = {
         action = 'toggle_ui',
         args = { 'hidden_items' },
+        desc = 'Toggle hidden files',
       },
       ['gi'] = {
         action = 'toggle_ui',
         args = { 'indent_guides' },
+        desc = 'Toggle indent guides',
       },
       ['q'] = {
         action = 'close',
+        desc = 'Close finder',
       },
     },
   },
@@ -134,6 +151,8 @@ fyler.setup({
     -- Whether to draw indent guides at each depth level.
     indent_guides = false,
   },
+  -- Follow the finder root as the tab-local working directory.
+  follow_root_dir = true,
 })
 ```
 
@@ -142,14 +161,21 @@ priority - global defaults, kind preset overrides, and per-instance
 options at Open time. Each layer merges on top of the previous one.
 
 - `auto_confirm_simple_mutation` is a boolean value which determine
-  whether to skip confirmation for mutation or not.
+whether to skip confirmation for mutation or not.
+
 - `bound_cursor` is a boolean value which determine whether bound
-  cursor to functional section or not.
+cursor to functional section or not.
+
 - `buf_opts` is a table value which determine buffer local options.
+
 - `follow_current_file` is a boolean value which determine
-  whether to follow current file.
+whether to follow current file.
+
+- `follow_root_dir` is a boolean value which determine whether to
+follow the finder's root directory as the tab-local working directory.
+
 - `extensions` is a table value which determine which
-  extensions to include and how to configure them.
+extensions to include and how to configure them.
   for example:
 
 ```lua
@@ -186,7 +212,8 @@ options at Open time. Each layer merges on top of the previous one.
 ```
 
 - `integrations` is a table value which determine external integrations
-  to use. for example:
+  to use.
+  for example:
 
 ```lua
 {
@@ -212,15 +239,18 @@ options at Open time. Each layer merges on top of the previous one.
 ```
 
 - `win_opts` is a table value which determine window local options.
+
 - `kind` is a string value which determines which window style to
-  use. Possible values are `floating`, `replace`, `split_left`,
-  `split_left_most`, `split_above`, `split_above_all`, `split_right`,
-  `split_right_most`, `split_below`, `split_below_all`
+use. Possible values are `floating`, `replace`, `split_left`,
+`split_left_most`, `split_above`, `split_above_all`, `split_right`,
+`split_right_most`, `split_below`, `split_below_all`
+
 - `kind_presets` is a table value which determine the kind level
-  configuration which has higher priority in merging of configurations.
-  It follow almost everything from the top-level fields.
+configuration which has higher priority in merging of configurations.
+It follow almost everything from the top-level fields.
+
 - `mappings` is table value which determine keymaps configuration to
-  apply. Format for defining a mapping is as follows:
+apply. Format for defining a mapping is as follows:
 
 ```lua
 {
@@ -269,5 +299,5 @@ options at Open time. Each layer merges on top of the previous one.
 }
 ```
 
-- `use_as_default_explorer` is a boolean value which determine
-  whether to use finder as the default file explorer.
+- `use_as_default_explorer` is a boolean value which determine whether
+to use finder as the default file explorer.
